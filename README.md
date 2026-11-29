@@ -98,3 +98,49 @@ Total alerts generated: 1
 ## Disclaimer
 
 This project is intended for educational purposes using fictional log data only.
+
+## Time-Based Detection
+
+Enhanced the log analyzer with time-based failed-login detection.
+
+### Features Added
+- Timestamp validation using Python's datetime module
+- Tracking failed login timestamps per user
+- Detection of repeated failed login attempts within a 10-minute window
+- Alert severity classification:
+  - HIGH: 5 or more failed attempts within 10 minutes
+  - MEDIUM: 3–4 failed attempts within 10 minutes
+- Alert context including detection window start and end times
+- Recommendations for reviewing suspicious authentication activity
+
+### Testing
+- Verified HIGH severity detection with repeated failures
+- Verified MEDIUM severity detection
+- Tested failures spread over time to confirm they don't trigger alerts unnecessarily
+
+### Concepts Learned
+- Datetime parsing
+- Time-window analysis
+- Detection thresholds
+- Security alert triage
+
+## SOC Dashboard
+
+Built a visual dashboard using Streamlit to display authentication log analysis results.
+
+### Dashboard Features
+- Dynamic login statistics
+- Successful vs failed login visualization
+- Per-user activity chart
+- Security alert severity summary (HIGH and MEDIUM)
+- Alert details with time-window context
+- Username and login-status filters
+- Raw authentication log viewer
+
+### Technologies Used
+- Python
+- Streamlit
+- Pandas
+- Git & GitHub
+
+The dashboard reads authentication data from the local log file and displays calculated statistics and detection results.
