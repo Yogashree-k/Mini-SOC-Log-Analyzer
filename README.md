@@ -1,146 +1,106 @@
 
-# Mini SOC Log Analyzer
+# 🛡️ Mini SOC Log Analyzer
 
-A beginner cybersecurity project built using Python to analyze simulated authentication logs, track login activity, identify repeated failed logins, and generate security alerts based on predefined thresholds.
+A beginner cybersecurity project built using Python to analyze authentication logs, identify repeated failed login attempts, and visualize suspicious activity through a Streamlit dashboard.
 
-## About the Project
+## 📌 Project Overview
 
-This project simulates a basic Security Operations Center (SOC) log-monitoring workflow. It reads authentication logs, validates entries, analyzes login activity, and flags users with repeated failed login attempts.
+This project simulates a basic Security Operations Center (SOC) monitoring workflow by analyzing authentication logs and detecting suspicious login behavior.
 
-The goal was to understand how basic security monitoring and rule-based detection work using Python.
+It identifies repeated failed login attempts within a 10-minute window, assigns alert severity, and displays the results through an interactive dashboard.
 
-## Features
+## 🚀 Features
 
-- Reads authentication logs from a file.
-- Parses timestamps, usernames, and login statuses.
-- Validates log entries and counts invalid records.
-- Tracks successful and failed login events.
-- Calculates login activity for each user.
-- Detects repeated failed login activity.
-- Assigns alert severity levels.
-- Displays a summary of generated alerts.
+- Parses and validates authentication log records
+- Tracks successful and failed login attempts
+- Monitors activity by username
+- Detects repeated failed logins within a 10-minute window
+- Classifies alerts as MEDIUM or HIGH severity
+- Identifies invalid log entries
+- Interactive dashboard with metrics and visualizations
+- Username and status filtering
+- Handles empty and invalid log files
 
-## Detection Rules
+## 📊 Dashboard
 
-| Failed Login Count | Severity |
-|---|---|
-| 0–2 | No alert |
-| 3–4 | Medium |
-| 5 or more | High |
+### Overview
+Displays total events, successful logins, failed logins, and security alerts.
 
-These are demonstration thresholds configured for this project and are not universal security standards.
+### User Activity
+Visualizes login activity for individual users.
 
-## Technologies Used
+### Security Alerts
+Highlights suspicious login activity with severity levels and detection time windows.
 
-- Python 3
-- VS Code
-- Git and GitHub
+### Log Records
+Provides a filterable view of authentication log entries.
 
-## Project Structure
+## 🖼️ Screenshots
 
-Mini-SOC-Log-Analyzer/
-├── log_analyzer.py
-├── README.md
-└── data/
-    └── auth.log
+_Add screenshots of the dashboard here._
+![Dashboard Overview](screenshots/dashboard_overview.png)
+![User Activity & Alerts](screenshots/user_activity_alerts.png)
+![Log Records](screenshots/log_records.png)
 
-## How to Run
+## 🧪 Detection Logic
 
-1. Clone or download this repository.
-2. Make sure Python is installed.
-3. Open the project folder in VS Code or a terminal.
-4. Run:
+| Failed Attempts | Time Window | Severity |
+|---|---|---|
+| 3–4 | Within 10 minutes | MEDIUM |
+| 5 or more | Within 10 minutes | HIGH |
+| Below 3 | Within 10 minutes | No alert |
 
-   python log_analyzer.py
+## 🛠️ Technologies Used
 
-## Sample Output
-
-===== LOGIN ANALYSIS =====
-Total events: 10
-Successful logins: 5
-Failed logins: 5
-Invalid log entries: 0
-
-===== USER ACTIVITY =====
-alex : 3 login events
-sam : 5 login events
-maya : 2 login events
-
-===== FAILED LOGIN SUMMARY =====
-sam : 4 failed logins
-maya : 1 failed login
-
-===== SECURITY ALERTS =====
-ALERT: MEDIUM
-User: sam
-Failed attempts: 4
-Reason: Repeated failed login activity
-
-Total alerts generated: 1
-
-## Learning Outcomes
-
-- Python file handling
-- Lists and dictionaries
-- Loops and conditional statements
-- Parsing structured text
-- Data validation
-- Basic security event analysis
-- Rule-based alert detection
-
-## Limitations
-
-- Uses simulated authentication logs.
-- Detection is based on simple thresholds.
-- Failed login counts are calculated over the entire log file, not a time window.
-- This is an educational project and is not a production SOC monitoring system.
-
-## Disclaimer
-
-This project is intended for educational purposes using fictional log data only.
-
-## Time-Based Detection
-
-Enhanced the log analyzer with time-based failed-login detection.
-
-### Features Added
-- Timestamp validation using Python's datetime module
-- Tracking failed login timestamps per user
-- Detection of repeated failed login attempts within a 10-minute window
-- Alert severity classification:
-  - HIGH: 5 or more failed attempts within 10 minutes
-  - MEDIUM: 3–4 failed attempts within 10 minutes
-- Alert context including detection window start and end times
-- Recommendations for reviewing suspicious authentication activity
-
-### Testing
-- Verified HIGH severity detection with repeated failures
-- Verified MEDIUM severity detection
-- Tested failures spread over time to confirm they don't trigger alerts unnecessarily
-
-### Concepts Learned
-- Datetime parsing
-- Time-window analysis
-- Detection thresholds
-- Security alert triage
-
-## SOC Dashboard
-
-Built a visual dashboard using Streamlit to display authentication log analysis results.
-
-### Dashboard Features
-- Dynamic login statistics
-- Successful vs failed login visualization
-- Per-user activity chart
-- Security alert severity summary (HIGH and MEDIUM)
-- Alert details with time-window context
-- Username and login-status filters
-- Raw authentication log viewer
-
-### Technologies Used
 - Python
 - Streamlit
 - Pandas
-- Git & GitHub
+- Git
+- GitHub
 
-The dashboard reads authentication data from the local log file and displays calculated statistics and detection results.
+## ▶️ How to Run
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Yogashree-k/Mini-SOC-Log-Analyzer.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd Mini-SOC-Log-Analyzer
+```
+
+### 3. Install dependencies
+
+```bash
+pip install streamlit pandas
+```
+
+### 4. Run the analyzer
+
+```bash
+python log_analyzer.py
+```
+
+### 5. Launch the dashboard
+
+```bash
+streamlit run dashboard.py
+```
+
+## 🔬 Testing
+
+The project was tested with multiple scenarios:
+
+- Repeated failed logins triggering HIGH alerts
+- Three failed attempts triggering MEDIUM alerts
+- Failed attempts spread across time without triggering alerts
+- Invalid log records
+- Empty log files
+
+## ⚠️ Disclaimer
+
+This project uses simulated authentication logs for educational purposes. It is a beginner-level defensive cybersecurity project and is not a production SOC monitoring system.
+
